@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Explorer - Explore Countries</title>
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Allow API + Inline Styles for Electron -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' data: blob:;
+                 img-src 'self' data: https:;
+                 style-src 'self' 'unsafe-inline';
+                 script-src 'self' 'unsafe-inline';
+                 connect-src https://restcountries.com;">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./itinerary.html">My Itinerary</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./explore.html">Explore Countries</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header class="itinerary-header">
+    <h1>Travel Inspirations</h1>
+    <p>Discover top destinations and plan your next journey visually.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Search + Filter -->
+    <section id="explore-controls" class="content-section">
+      <div class="explore-row">
+        <div class="search-wrap">
+          <input 
+            type="text" 
+            id="explore-search" 
+            placeholder="🔍 Search by country name (e.g., Japan, Italy)" 
+            autocomplete="off"
+          />
+          <button id="search-button">Search</button>
+          <button id="clear-button">Clear</button>
+          <div id="suggestions" class="suggestions"></div>
+        </div>
+
+        <div class="pill-wrap">
+          <button class="pill is-active" data-cat="All">All</button>
+          <button class="pill" data-cat="Asia">Asia</button>
+          <button class="pill" data-cat="Europe">Europe</button>
+          <button class="pill" data-cat="Africa">Africa</button>
+          <button class="pill" data-cat="Americas">Americas</button>
+          <button class="pill" data-cat="Oceania">Oceania</button>
+
+          <!-- Sort dropdown -->
+          <select id="sort-select">
+            <option value="name">Sort: Name (A-Z)</option>
+            <option value="pop">Sort: Population (High → Low)</option>
+            <option value="area">Sort: Area (High → Low)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Country Results -->
+    <div id="results" class="results hidden">
+      <!-- Country information will be displayed here -->
+    </div>
+
+    <!-- Popular Destinations -->
+    <section class="content-section">
+      <h2>📍 Top Destinations</h2>
+      <p class="muted">Popular countries with images and key information.</p>
+      <div id="destinations-grid" class="dest-grid">
+        <!-- Popular country cards will appear here -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>World Explorer © 2025 | Made with ❤️ by Emylin</p>
+  </footer>
+
+  <script src="./explore.js"></script>
+</body>
+</html>

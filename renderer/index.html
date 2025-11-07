@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>World Explorer – Home</title>
+  <link rel="stylesheet" href="./style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./itinerary.html">My Itinerary</a></li>
+      <li><a href="./about.html">About</a></li>
+      <li><a href="./explore.html">Explore Countries</a></li>
+    </ul>
+  </nav>
+
+  <header class="itinerary-header">
+    <h1>Welcome to World Explorer</h1>
+    <p>Select what you want to do next.</p>
+  </header>
+
+  <!-- DIRECTORY -->
+  <main class="container">
+    <section class="content-section">
+      <h2>Get Started</h2>
+
+      <div class="directory-grid">
+        <!-- Explore -->
+        <a class="dir-card" href="./explore.html">
+          <div class="dir-icon">🌍</div>
+          <h3>Explore Destinations</h3>
+          <p>Browse countries with visuals, quick facts, filters and sorting.</p>
+          <span class="dir-cta"><i class="fa-solid fa-compass"></i> Open Explore</span>
+        </a>
+
+        <!-- Itinerary -->
+        <a class="dir-card" href="./itinerary.html">
+          <div class="dir-icon">🧳</div>
+          <h3>Plan My Trip</h3>
+          <p>Create, update and delete itineraries. Your data is saved locally.</p>
+          <span class="dir-cta"><i class="fa-solid fa-route"></i> Open Itinerary</span>
+          <span id="itinerary-count-badge" class="dir-badge" style="display:none;">0 trips</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- TRAVEL MEMORIES SECTION -->
+    <section class="memories-section">
+      <div class="container">
+        <h2>My Travel Photos</h2>
+        <p>Upload and view your travel memories</p>
+        
+        <!-- Upload Section -->
+        <div class="upload-section">
+          <div class="upload-box">
+            <p>Click to upload photos</p>
+            <input type="file" id="photoUpload" accept="image/*" multiple>
+            <button onclick="document.getElementById('photoUpload').click()" class="upload-btn">
+              Choose Photos
+            </button>
+          </div>
+        </div>
+
+        <!-- Memories Grid -->
+        <div class="memories-grid" id="memoriesGrid">
+        </div>
+
+        <!-- Empty Message -->
+        <div class="empty-memories" id="emptyMemories">
+          <p>No photos yet. Upload some travel memories!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>World Explorer © 2025 | Made with ❤️ by Emylin</p>
+  </footer>
+
+  <script src="./index.js"></script>
+</body>
+</html>
